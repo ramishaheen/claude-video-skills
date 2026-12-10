@@ -1,5 +1,5 @@
 import numpy as np, soundfile as sf
-sr=44100; bpm=120; spb=60/bpm; bars=34; dur=bars*4*spb
+sr=44100; bpm=120; spb=60/bpm; bars=38; dur=bars*4*spb
 t=np.arange(int(sr*dur))/sr; out=np.zeros_like(t)
 def env(n,a=0.005,d=0.3): x=np.arange(n)/sr; return np.minimum(x/a,1)*np.exp(-x/d)
 def put(sig,at):

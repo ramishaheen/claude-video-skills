@@ -3,7 +3,7 @@
 8 skills that turn Claude Code into a video studio: everything is made in code.
 ٨ skills بتحوّل Claude Code لاستوديو فيديو، وكل شي بنعمل بالكود.
 
-▶ Demo: [`demo/claude-video-skills-reel.mp4`](demo/claude-video-skills-reel.mp4) (made with these skills: Manim + Librosa; source in [`example-reel/`](example-reel/))
+▶ Demo: [`demo/claude-video-skills-reel.mp4`](demo/claude-video-skills-reel.mp4) · cover: [`demo/claude-video-skills-cover.png`](demo/claude-video-skills-cover.png) (made with these skills: Manim + Librosa; source in [`example-reel/`](example-reel/))
 
 | Skill | Built on | What it does |
 |---|---|---|

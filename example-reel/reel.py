@@ -373,6 +373,72 @@ class Reel(Scene):
         self.play(GrowFromCenter(o2), run_time=0.5)
         self.play(Write(o3), run_time=0.6)
         self.play(FadeIn(o4), run_time=0.5)
-        self.until(AUDIO["duration"] - 1.2)
-        self.play(FadeOut(out), FadeOut(viz), run_time=1.0)
+        start = beat(start + 5)
+        self.until(start - 0.35)
+        self.clear_all(keep=[viz])
+
+        # 12. End card: link + QR code
+        e1 = ar("كل الـ skills ببلاش هون", 50, INK, KUFI, BOLD).to_edge(UP, buff=1.7)
+        qr = qr_code(URL, 5.2).next_to(e1, DOWN, buff=0.9)
+        frame = RoundedRectangle(corner_radius=0.35, width=qr.width + 0.8, height=qr.height + 0.8,
+                                 fill_color=WHITE, fill_opacity=1, stroke_color=ORANGE, stroke_width=8).move_to(qr)
+        scan = ar("امسح الكود بالكاميرا", 38, TEAL, weight=BOLD).next_to(frame, DOWN, buff=0.45)
+        link = en("github.com/ramishaheen/claude-video-skills", 27, ORANGE, BOLD).next_to(scan, DOWN, buff=0.35)
+        self.play(Write(e1), run_time=0.6)
+        self.play(FadeIn(frame, scale=0.8), run_time=0.4)
+        self.play(LaggedStart(*[FadeIn(m) for m in qr], lag_ratio=0.002), run_time=1.0)
+        self.play(FadeIn(scan, shift=UP * 0.2), Write(link), run_time=0.7)
+        self.play(Circumscribe(frame, color=TEAL, buff=0.15), run_time=0.9)
+        self.until(AUDIO["duration"] - 1.0)
+        self.play(FadeOut(viz), run_time=0.9)
         self.until(AUDIO["duration"] - 0.05)
+
+
+URL = "https://github.com/ramishaheen/claude-video-skills"
+
+
+def qr_code(data, size):
+    import qrcode
+    q = qrcode.QRCode(border=0, error_correction=qrcode.constants.ERROR_CORRECT_M)
+    q.add_data(data)
+    q.make()
+    m = q.get_matrix()
+    n = len(m)
+    s = size / n
+    g = VGroup()
+    for r in range(n):
+        for c in range(n):
+            if m[r][c]:
+                g.add(Square(side_length=s * 1.02, stroke_width=0, fill_color="#0E0F13", fill_opacity=1)
+                      .move_to([(c - (n - 1) / 2) * s, ((n - 1) / 2 - r) * s, 0]))
+    return g
+
+
+class Cover(Scene):
+    def construct(self):
+        glow = VGroup(*[Circle(radius=r, stroke_width=0, fill_color=ORANGE, fill_opacity=0.05)
+                        for r in (5.5, 4.5, 3.6, 2.8)]).shift(UP * 2.6)
+        self.add(glow)
+        top = en("Claude Code", 40, DIM, BOLD).to_edge(UP, buff=0.9)
+        l1 = ar("كلود صار يعمل", 80, INK, KUFI, BOLD)
+        l2 = ar("فيديوهات", 132, ORANGE, KUFI, BOLD)
+        l3 = ar("بالكود... وببلاش", 60, TEAL, weight=BOLD)
+        title = VGroup(l1, l2, l3).arrange(DOWN, buff=0.3).next_to(top, DOWN, buff=0.6)
+        badge = VGroup(Circle(radius=1.0, fill_color=ORANGE, fill_opacity=1, stroke_width=0),
+                       en("7", 110, "#0E0F13", BOLD))
+        badge[1].move_to(badge[0])
+        bl = ar("أدوات مجانية", 56, INK, weight=BOLD)
+        row = VGroup(bl, badge).arrange(RIGHT, buff=0.45).next_to(title, DOWN, buff=0.6)
+        names = ["Lemo-Opuscar", "Manim", "PixelFX", "Librosa", "Shotcraft", "Blender MCP", "Rapier"]
+        cols = [ORANGE, TEAL, GOLD, PINK, BLUE, "#9B7BEA", "#6CC24A"]
+        chips = VGroup()
+        for nm, c in zip(names, cols):
+            ch = VGroup(RoundedRectangle(corner_radius=0.3, width=3.6, height=0.75, fill_color=c, fill_opacity=0.12,
+                                         stroke_color=c, stroke_width=3), en(nm, 28, c, BOLD))
+            ch[1].move_to(ch[0])
+            chips.add(ch)
+        grid6 = VGroup(*chips[:6]).arrange_in_grid(3, 2, buff=0.28)
+        chips[6].next_to(grid6, DOWN, buff=0.28)
+        chips.next_to(row, DOWN, buff=0.6)
+        foot = ar("الـ skills جاهزة على GitHub - اللينك آخر الفيديو", 32, DIM).next_to(chips, DOWN, buff=0.55)
+        self.add(top, title, row, chips, foot)
