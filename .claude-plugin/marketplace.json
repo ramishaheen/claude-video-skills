@@ -1,0 +1,7 @@
+{
+  "name": "claude-video-skills",
+  "owner": { "name": "ramishaheen" },
+  "plugins": [
+    { "name": "video-skills", "source": "./", "description": "Claude Code skills for making videos with code" }
+  ]
+}
