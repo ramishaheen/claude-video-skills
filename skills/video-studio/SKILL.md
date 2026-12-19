@@ -16,6 +16,7 @@ description: The front door for making any video with code. Picks the right tool
 | 3D scenes, product shots, logo reveals, environments | `blender-mcp` |
 | 3D physics: falling, stacking, collisions, dominoes | `react-three-rapier` |
 | Captions, motion graphics, templated reels, assembling everything | Remotion skills |
+| Any shot with a person or one subject | `shot-framing` (always: where the eyes, the subject and the text go) |
 | Anything synced to music or voice | `librosa-audio` (always, alongside the others) |
 
 Combine freely: e.g. Manim shots + Blender logo reveal, assembled in Remotion, cut on librosa's beats.

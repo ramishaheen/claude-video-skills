@@ -8,6 +8,7 @@
 | Skill | Built on | What it does |
 |---|---|---|
 | `video-studio` | — | Front door: picks the tool, runs brief → script → storyboard → sound → build → render → review |
+| `shot-framing` | — | Thirds grid for every shot: eyes on the upper line, room ahead of the look, when to centre or push to the edge |
 | `lemo-opuscar` | [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) | 99 film styles made in code (upstream skill) |
 | `manim-video` | [ManimCommunity/manim](https://github.com/ManimCommunity/manim) | Explainers, math, data; Arabic text tips |
 | `pixelfx` | [patch-gg/pixelfx](https://github.com/patch-gg/pixelfx) | 244 pixel-art effects (upstream skill) |

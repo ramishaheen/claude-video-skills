@@ -1,5 +1,5 @@
 #!/bin/sh
-# Installs the 8 video skills into ~/.claude/skills (Claude Code) and the Python/Node tools they use.
+# Installs the 9 video skills into ~/.claude/skills (Claude Code) and the Python/Node tools they use.
 # Run from this folder:  sh install.sh
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd)

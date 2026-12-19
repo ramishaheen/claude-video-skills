@@ -1,6 +1,12 @@
-# Framing: the thirds grid
+---
+name: shot-framing
+description: Frame every shot on the thirds grid and break it on purpose. Use for any video, reel, avatar or talking-head clip, product shot or cover frame with a person or a single subject - when writing the storyboard, writing a prompt for a generated person, placing titles and cards, reframing a clip, or reviewing stills before a render.
+---
 
-Use this for every shot with a person or a single subject: talking heads, avatar clips, product shots, cover frames.
+# Shot framing: the thirds grid
+
+Apply this to every video without being asked. Each shot in the storyboard gets a framing (centre, third or edge)
+and a reason; each still is checked with `grid.sh` before the motion is rendered.
 
 ## The grid
 
@@ -50,8 +56,8 @@ Change the framing when the meaning changes, not at random. A reel that goes cen
 Draw the grid on a still of every shot and look at it:
 
 ```sh
-ffmpeg -y -ss 3 -i shot.mp4 -frames:v 1 \
-  -vf "drawgrid=w=iw/3:h=ih/3:t=3:c=yellow@0.8" grid.png
+sh grid.sh shot.mp4 grid.png 3      # video, output picture, second to check (default 1)
+sh grid.sh cover.png grid.png       # works on a picture too
 ```
 
 Pass when: the eyes are within about 5% of the upper line, there is room in front of the look, and no text covers
