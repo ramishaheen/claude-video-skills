@@ -25,9 +25,11 @@ Combine freely: e.g. Manim shots + Blender logo reveal, assembled in Remotion, c
 1. **Brief** - one round of questions only: goal, audience, length, format (9:16 reel, 16:9, 1:1), language,
    voice/music, brand colours. Defaults if unsaid: 9:16, 30 fps, 30-60 s.
 2. **Script** - the words (voice-over or on-screen), timed: about 2.5 words per second of speech.
-3. **Storyboard** - a numbered shot list: duration, what's on screen, the motion, the sound.
+3. **Storyboard** - a numbered shot list: duration, what's on screen, the motion, the sound, and the framing of
+   each shot (centre, third or edge: see `framing.md` for the thirds grid and when to break it).
 4. **Sound first** - pick or record the music/voice, run `librosa-audio`, snap shot lengths to the beats.
-5. **Build** - each shot with its tool; render a still of every shot and look at it before rendering motion.
+5. **Build** - each shot with its tool; render a still of every shot and look at it before rendering motion
+   (with the thirds grid drawn on it when there is a person or a single subject).
 6. **Assemble** - ffmpeg or Remotion: shots in order, music, voice, captions (burned in for reels).
 7. **Review** - watch the start, every cut and the end; check text is readable on a phone, Arabic text is joined
    and right-to-left, and nothing is cut off at the edges (keep 10% safe margins on reels).
